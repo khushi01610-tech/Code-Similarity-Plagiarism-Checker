@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeGuard - Checker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="checker-body">
+    <!-- Background Elements -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    
+    <nav class="navbar glass-panel">
+        <div class="logo">
+            <a href="index.html" style="text-decoration: none; color: inherit;">
+                <i class="fa-solid fa-shield-halved"></i> <span>CodeGuard</span>
+            </a>
+        </div>
+        <div class="nav-controls">
+            <select class="language-select dropdown glass-input" id="languageSelect">
+                <option value="auto">Language: Auto</option>
+                <option value="c">C / C++</option>
+                <option value="java">Java</option>
+                <option value="python">Python</option>
+                <option value="javascript">JavaScript</option>
+            </select>
+            <button class="theme-toggle" id="themeToggle"><i class="fa-solid fa-moon"></i></button>
+        </div>
+    </nav>
+
+    <main class="checker-main">
+        <div class="top-controls">
+            <h2>Compare Source Code</h2>
+            <button id="checkBtn" class="btn btn-primary check-action-btn">
+                <span>Check Similarity</span> <i class="fa-solid fa-play"></i>
+            </button>
+        </div>
+
+        <div class="editors-container">
+            <!-- Left Editor -->
+            <div class="editor-pane glass-panel">
+                <div class="editor-header">
+                    <h3>Source A</h3>
+                    <div class="file-upload">
+                        <label for="file1" class="upload-btn"><i class="fa-solid fa-paperclip"></i> Upload File</label>
+                        <input type="file" id="file1" accept=".txt,.py,.java,.js,.c,.cpp">
+                    </div>
+                </div>
+                <div class="drop-zone" id="dropZone1">
+                    <textarea id="code1" class="code-textarea" placeholder="Paste your first code snippet here, or drag and drop a file..."></textarea>
+                    <div class="results-view" id="resultA" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- Right Editor -->
+            <div class="editor-pane glass-panel">
+                <div class="editor-header">
+                    <h3>Source B</h3>
+                    <div class="file-upload">
+                        <label for="file2" class="upload-btn"><i class="fa-solid fa-paperclip"></i> Upload File</label>
+                        <input type="file" id="file2" accept=".txt,.py,.java,.js,.c,.cpp">
+                    </div>
+                </div>
+                <div class="drop-zone" id="dropZone2">
+                    <textarea id="code2" class="code-textarea" placeholder="Paste the code to compare against, or drag and drop a file..."></textarea>
+                    <div class="results-view" id="resultB" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Dashboard -->
+        <div class="dashboard-panel glass-panel" id="dashboard" style="display: none;">
+            <div class="dashboard-header">
+                <h3>Analysis Results</h3>
+                <button class="btn btn-secondary icon-btn" id="resetBtn" title="New Check"><i class="fa-solid fa-rotate-left"></i></button>
+            </div>
+            <div class="dashboard-content">
+                <div class="score-card">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                        <path class="circle-bg"
+                          d="M18 2.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831"
+                        />
+                        <path class="circle" id="scoreCircle"
+                          stroke-dasharray="0, 100"
+                          d="M18 2.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831"
+                        />
+                        <text x="18" y="20.35" class="percentage" id="scoreText">0%</text>
+                    </svg>
+                </div>
+                <div class="details-card">
+                    <div class="stat-row">
+                        <span class="stat-label">Plagiarism Level:</span>
+                        <span class="stat-value badge-level" id="levelBadge">Unknown</span>
+                    </div>
+                    <p class="summary-text" id="summaryText">Analyzing code structures...</p>
+                    <div class="legend">
+                        <div class="legend-item"><span class="color-box line-match-high"></span> Exact/High Match</div>
+                        <div class="legend-item"><span class="color-box line-match-med"></span> Partial Match</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loader overlay -->
+        <div class="loader-overlay glass-panel" id="loader" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing Abstract Syntax & Token Similarities...</p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

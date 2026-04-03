@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeGuard - AI-Powered Plagiarism Checker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    
+    <nav class="navbar glass-panel">
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved"></i> <span>CodeGuard</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><button class="btn btn-primary nav-btn" onclick="window.location.href='checker.html'">Check Similarity <i class="fa-solid fa-arrow-right"></i></button></li>
+        </ul>
+        <div class="hamburger">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </nav>
+
+    <main class="hero-section">
+        <div class="hero-content">
+            <div class="badge glass-badge">
+                <span class="dot"></span> Now with High Accuracy algorithms
+            </div>
+            <h1 class="hero-title">Protect Originality with <br><span class="gradient-text">Intelligent Code Analysis</span></h1>
+            <p class="hero-subtitle">
+                CodeGuard compares your snippets, removes noise, and provides deep insights into code similarity. Stop plagiarism with our advanced checking engine.
+            </p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-large cta-btn" onclick="window.location.href='checker.html'">
+                    Start Checking For Free <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button class="btn btn-secondary btn-large cta-btn" onclick="document.getElementById('about').scrollIntoView()">
+                    Learn More
+                </button>
+            </div>
+            
+            <div class="tech-stack">
+                <span>Supports:</span>
+                <i class="fa-brands fa-python" title="Python"></i>
+                <i class="fa-brands fa-java" title="Java"></i>
+                <i class="fa-brands fa-js" title="JavaScript"></i>
+                <i class="fa-solid fa-c" title="C/C++"></i>
+            </div>
+        </div>
+        
+        <div class="hero-visual">
+            <div class="glass-card mockup-card">
+                <div class="mockup-header">
+                    <div class="mac-btns">
+                        <span class="close"></span>
+                        <span class="min"></span>
+                        <span class="max"></span>
+                    </div>
+                </div>
+                <div class="code-animation">
+                    <pre><code><span class="keyword">function</span> <span class="function">checkSimilarity</span>(<span class="param">codeA</span>, <span class="param">codeB</span>) {
+  <span class="keyword">const</span> tokensA = <span class="method">tokenize</span>(codeA);
+  <span class="keyword">const</span> tokensB = <span class="method">tokenize</span>(codeB);
+  
+  <span class="comment">// Calculating Jaccard Index</span>
+  <span class="keyword">return</span> <span class="method">calculateJaccard</span>(tokensA, tokensB);
+}</code></pre>
+                </div>
+                <div class="scan-line"></div>
+                <div class="match-badge">94% Match Found</div>
+            </div>
+        </div>
+    </main>
+    
+    <section id="about" class="about-section glass-panel">
+        <h2 class="section-title">How <span class="gradient-text">CodeGuard</span> Works</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-broom"></i></div>
+                <h3>Noise Reduction</h3>
+                <p>We automatically strip out comments, extra whitespace, and formatting to focus purely on the logic.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-code-compare"></i></div>
+                <h3>Token Analysis</h3>
+                <p>Code is tokenized and abstracted to catch structural similarities even if variable names are changed.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                <h3>Detailed Reports</h3>
+                <p>Get a precise percentage, visually highlighted copied lines, and a plagiarism severity level.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 CodeGuard. Built for integrity.</p>
+    </footer>
+</body>
+</html>
